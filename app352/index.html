@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prescocat · Asesor de Raza</title>
+  <style>
+    body { font-family:sans-serif; background:#f5fbff; margin:0; padding:0; }
+    header { display:flex; align-items:center; gap:12px; padding:16px; background:#fff; border-bottom:1px solid #ddd; }
+    header h1 { font-size:20px; margin:0; }
+    header nav { margin-left:auto; display:flex; gap:8px; }
+    section, aside { max-width:800px; margin:20px auto; padding:16px; background:#fff; border:1px solid #ddd; border-radius:8px; }
+    select, input[type=range] { width:100%; padding:6px; margin-top:4px; }
+    .badges span { font-size:12px; padding:4px 8px; border:1px solid #cce4ff; border-radius:999px; margin-right:4px; }
+    footer { text-align:center; padding:16px; font-size:12px; color:#666; }
+    .btn { padding:8px 12px; border:1px solid #bfe3ff; border-radius:12px; text-decoration:none; font-size:13px; background:#f0f8ff; margin-right:6px; display:inline-block;}
+    .fixed { position:fixed; bottom:20px; right:20px; display:grid; gap:8px;}
+    .fixed a { padding:12px 14px; border-radius:999px; color:#fff; text-decoration:none; box-shadow:0 4px 8px rgba(0,0,0,.2); text-align:center;}
+    .whatsapp { background:#10b981; }
+    .web { background:#3b82f6; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Cat03.jpg" width="40" style="border-radius:8px"/>
+    <h1>Prescocat · Asesor de Raza</h1>
+    <nav>
+      <a class="btn" href="#catalogo">Ver disponibles</a>
+      <a class="btn" href="https://wa.me/573233206758" target="_blank">WhatsApp</a>
+      <a class="btn" href="https://sites.google.com/view/prescocat" target="_blank">Visitar web</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>Cuestionario familiar</h2>
+    <label>Apoyo emocional (1-5)
+      <input type="range" min="1" max="5" id="apoyo" value="3">
+    </label><br><br>
+    <label>Personalidad buscada
+      <select id="personalidad">
+        <option>Tranquilo</option>
+        <option selected>Equilibrado</option>
+        <option>Jugueton</option>
+      </select>
+    </label><br><br>
+    <label>Preferencia de tamaño
+      <select id="tamano">
+        <option value="pequeno">Pequeño</option>
+        <option value="mediano" selected>Mediano</option>
+        <option value="grande">Grande</option>
+      </select>
+    </label><br><br>
+    <label><input type="checkbox" id="ninos" checked> Niños en casa</label><br>
+    <label><input type="checkbox" id="mascotas"> Mascotas</label><br><br>
+    <label>Alergias en el hogar
+      <select id="alergias">
+        <option>Ninguna</option>
+        <option>Leve</option>
+        <option>Fuerte</option>
+      </select>
+    </label>
+  </section>
+
+  <aside id="resultado">
+    <h2>Recomendación personalizada</h2>
+    <div style="font-weight:700;font-size:16px;">Ragdoll</div>
+    <div class="badges">
+      <span>tamaño: mediano</span>
+      <span>actividad: media</span>
+      <span>apoyo emocional: 3/5</span>
+    </div>
+    <p>Tranquilo y cariñoso. Ideal para compañía y familias.</p>
+    <div>Confianza: <span id="conf">95</span>/100</div>
+    <div style="margin-top:8px;">
+      <a class="btn" href="#catalogo">📂 Catálogo Ragdoll</a>
+      <a class="btn" id="waLink" target="_blank">💬 WhatsApp</a>
+      <a class="btn" href="https://sites.google.com/view/prescocat" target="_blank">🌐 Web</a>
+    </div>
+  </aside>
+
+  <section id="catalogo">
+    <h2>Gatitos disponibles</h2>
+    <div style="display:grid;gap:10px;grid-template-columns:1fr 1fr;">
+      <div style="border:1px solid #ddd;border-radius:8px;padding:10px;">
+        <img src="https://placekitten.com/300/200" style="width:100%;border-radius:6px"/>
+        <div><strong>Nala · Ragdoll</strong></div>
+        <div style="font-size:12px;opacity:.7">4 meses · $1,800</div>
+        <div>✅ Disponible</div>
+      </div>
+      <div style="border:1px solid #ddd;border-radius:8px;padding:10px;">
+        <img src="https://placekitten.com/301/200" style="width:100%;border-radius:6px"/>
+        <div><strong>Milo · Siberiano</strong></div>
+        <div style="font-size:12px;opacity:.7">5 meses · $2,200</div>
+        <div>❌ No disponible</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="fixed">
+    <a class="whatsapp" href="https://wa.me/573233206758" target="_blank">💬 WhatsApp</a>
+    <a class="web" href="https://sites.google.com/view/prescocat" target="_blank">🌐 Web</a>
+  </div>
+
+  <footer>© 2025 Prescocat</footer>
+
+  <script>
+    const phone="573233206758";
+    const waLink=document.getElementById("waLink");
+    function updateWA(){
+      const winner="Ragdoll";
+      const conf=95;
+      const text=`Hola Prescocat, mi resultado fue: ${winner} (${conf}/100). ¿Podemos agendar visita?`;
+      waLink.href=`https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+    }
+    updateWA();
+  </script>
+</body>
+</html>
